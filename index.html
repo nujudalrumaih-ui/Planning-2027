@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>نبتتي 2027</title>
+<meta name="claude:search" content="A bilingual Arabic and English goal checklist for 2027. Tick each monthly achievement and a potted plant grows a new leaf, then blooms when all twelve are done. A habit and goal tracker.">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef5f0;--card:#fff;--ink:#1d3b30;--soft:#5d766b;--leaf:#3f9b63;--pot:#b4638a;--bloom:#f08fb1;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#12231d;--card:#1b322a;--ink:#e6f2ea;--soft:#9fb8ac;--leaf:#62c386}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#12231d;--card:#1b322a;--ink:#e6f2ea;--soft:#9fb8ac;--leaf:#62c386}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,sans-serif}
+main{max-width:30rem;margin:auto;padding:1rem}
+header{display:flex;justify-content:space-between;align-items:center}
+h1{font-size:1.6rem;margin:0}
+button{font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--leaf);border-radius:2rem;padding:.3rem .9rem}
+svg{display:block;width:100%;max-height:14rem}
+p{text-align:center;color:var(--soft);margin:.3rem 0 1rem}
+label{display:flex;gap:.75rem;align-items:center;background:var(--card);padding:.75rem;border-radius:.8rem;margin-bottom:.5rem}
+input{width:1.4rem;height:1.4rem;accent-color:var(--leaf);flex:none}
+summary{font-weight:700;font-size:1.15rem;padding:.6rem 0;cursor:pointer}
+.g{transition:transform .5s;transform-box:fill-box;transform-origin:center}
+.off{transform:scale(0)}
+@media(prefers-reduced-motion:reduce){.g{transition:none}}
+.tabs{display:flex;gap:.4rem;overflow-x:auto;padding-bottom:.5rem}.tabs button{flex:none}.tabs .on{background:var(--leaf);color:#fff}
+.wrap{overflow-x:auto;background:var(--card);border-radius:.8rem}table{border-collapse:collapse;font-size:.85rem}td,th{padding:.2rem;text-align:center;min-width:1.7rem}
+th:first-child,td:first-child{position:sticky;inset-inline-start:0;background:var(--card);z-index:1}td:first-child input{width:8.5rem;font:inherit;color:var(--ink);background:none;border:0;height:auto}
+td input[type=checkbox]{width:1.3rem;height:1.3rem}#chart{background:var(--card);border-radius:.8rem;margin:.8rem 0;direction:ltr}h2{font-size:1.15rem;margin:1rem 0 .5rem}
+.wrap,.wrap td:first-child,.wrap th:first-child{background:#f1e4d6;color:#3b261f}.wrap td:first-child input{color:#3b261f}
+.wrap td,.wrap th{border:1px solid #dccbbd}.w0{background:#c4989b}.w1{background:#e8d5bd}.d th,.d th:first-child{background:#46302a;color:#fff}
+td input[type=checkbox]{accent-color:#8c2f3f;color-scheme:light}#chart{--leaf:#b9828a}
+.f{width:100%;box-sizing:border-box;font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--leaf);border-radius:.6rem;padding:.5rem;margin:.3rem 0 .7rem}
+.bar{margin-bottom:.6rem}.bar i{display:block;height:.6rem;background:var(--leaf);border-radius:1rem}
+textarea,#subs{font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--leaf);border-radius:.6rem;padding:.5rem;box-sizing:border-box}textarea{width:100%}#subs{width:5rem;height:auto}
+.wrap td:first-child{white-space:nowrap;text-align:start}.st{display:grid;grid-template-columns:1fr auto;margin-bottom:.6rem}progress{grid-column:1/-1;width:100%;accent-color:#8c2f3f}
+</style>
+</head>
+<body>
+<main>
+<header><h1 id="h"></h1><button id="lang"></button></header>
+<svg viewBox="0 0 300 320" aria-hidden="true">
+<path id="stem" fill="none" stroke="var(--leaf)" stroke-width="7" stroke-linecap="round"/>
+<g id="leaves"></g><g id="flower"></g>
+<path d="M95 260h110l-15 55h-80z" fill="var(--pot)"/><rect x="88" y="250" width="124" height="16" rx="6" fill="var(--pot)"/>
+</svg>
+<p id="msg" aria-live="polite"></p>
+<div class="tabs" id="tabs"></div>
+<h2 id="t1"></h2><svg id="chart" viewBox="0 0 310 90" role="img" aria-label="daily progress"></svg>
+<h2 id="t2"></h2><div class="wrap" dir="ltr"><table id="grid"></table></div>
+<h2 id="t3"></h2><div id="list"></div>
+<h2 id="t4"></h2><div id="stats"></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const MA=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],ME=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const H=[['صلاتي بالوقت','Prayers on time'],['شرب لترين ماء','Drink 2 L water'],['نوم 8 ساعات','Sleep 8 hours'],['العناية بالبشرة','Skincare'],['مذاكرة ساعتين','Study 2 hours'],['مشي ساعة (يومين بالأسبوع)','Walk 1 hour (2 days a week)'],['مونتاج (كل أربعاء)','Video editing (Wednesdays)']];
+let d={hit:{},goal:{},note:{},subs:{},en:false},month=0,save=true;
+try{d=Object.assign(d,JSON.parse(localStorage.getItem('nabta-v2')))}catch(e){save=false}
+const store=()=>{if(save)try{localStorage.setItem('nabta-v2',JSON.stringify(d))}catch(e){}};
+let lv='';
+for(let i=0;i<36;i++){const y=238-i*5,k=i%2?1:-1;lv+=`<g class="g off"><ellipse cx="${150+k*27}" cy="${y}" rx="22" ry="8" transform="rotate(${-k*22} ${150+k*27} ${y})" fill="var(--leaf)"/></g>`}
+$('leaves').innerHTML=lv;
+$('flower').innerHTML='<g class="g off">'+[0,60,120,180,240,300].map(a=>`<circle cx="150" cy="38" r="15" transform="rotate(${a} 150 55)" fill="var(--bloom)"/>`).join('')+'<circle cx="150" cy="55" r="12" fill="#f6c945"/></g>';
+const days=()=>new Date(2027,month+1,0).getDate(),all=()=>[...Array(days())].map((_,i)=>i+1);
+const wed=x=>new Date(2027,month,x).getDay()===3,due=(h,x)=>h!==6||wed(x),on=(h,x)=>d.hit[`${month}-${h}-${x}`];
+function update(){
+const en=d.en,D=all();
+const c=Object.values(d.hit).filter(Boolean).length,g=Object.values(d.goal).filter(Boolean).length+Object.values(d.note).filter(v=>v.trim()).length,n=Math.min(36,Math.ceil(c/10)+g);
+$('stem').setAttribute('d',`M150 252V${245-n*5}`);
+[...$('leaves').children].forEach((l,i)=>l.classList.toggle('off',i>=n));
+$('flower').firstChild.classList.toggle('off',n<36);
+$('msg').textContent=en?`${c} habit ticks, ${g} achievements`:`${c} عادة مكتملة، و${g} إنجاز`;
+let p=D.map(x=>{const ids=[0,1,2,3,4,6].filter(h=>due(h,x));return `${10+(x-1)*290/(D.length-1)},${75-ids.filter(h=>on(h,x)).length/ids.length*65}`}).join(' ');
+$('chart').innerHTML=`<polygon points="10,75 ${p} 300,75" fill="var(--leaf)" opacity=".25"/><polyline points="${p}" fill="none" stroke="var(--leaf)" stroke-width="2"/><g fill="var(--soft)" font-size="8"><text x="10" y="87">1</text><text x="290" y="87">${D.length}</text><text x="12" y="10">100%</text></g>`;
+$('stats').innerHTML=H.map((x,h)=>{const due_=D.filter(i=>due(h,i)),goal=h===5?8:due_.length,v=Math.min(100,Math.round(due_.filter(i=>on(h,i)).length/goal*100));return `<div class="st"><span>${x[en?1:0]}</span><b>${v}%</b><progress max="100" value="${v}"></progress></div>`}).join('');
+store();
+}
+function draw(){
+const en=d.en,D=all(),L=en?1:0;
+document.documentElement.lang=en?'en':'ar';document.documentElement.dir=en?'ltr':'rtl';
+$('h').textContent=en?'My 2027 plant':'نبتتي 2027';$('lang').textContent=en?'عربي':'English';
+['التقدم اليومي|Daily progress','عاداتي|My habits','أهداف الشهر|Monthly goals','تحليل الشهر|Monthly analysis'].forEach((t,i)=>$('t'+(i+1)).textContent=t.split('|')[L]);
+$('tabs').innerHTML=(en?ME:MA).map((m,i)=>`<button data-m="${i}" class="${i==month?'on':''}">${m}</button>`).join('');
+let t='<tr><th></th>';for(let i=0;i<D.length;i+=7)t+=`<th class="w${i/7%2}" colspan="${Math.min(7,D.length-i)}">Week ${i/7+1}</th>`;
+t+=`</tr><tr class="d"><th>Habit</th>${D.map(x=>`<th>${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date(2027,month,x).getDay()]}<br>${x}</th>`).join('')}</tr>`;
+t+=H.map((x,h)=>`<tr><td>${x[L]}</td>${D.map(i=>`<td>${due(h,i)?`<input type="checkbox" data-k="${month}-${h}-${i}" aria-label="${x[L]} ${i}" ${on(h,i)?'checked':''}>`:''}</td>`).join('')}</tr>`).join('');
+$('grid').innerHTML=t;
+$('list').innerHTML=`<label><input type="checkbox" data-g="w" ${d.goal[month+'w']?'checked':''}><span>${en?'Lose 1 kg':'نزول 1 كيلو'}</span></label><label><input type="checkbox" data-g="s" ${d.goal[month+'s']?'checked':''}><span>${en?'Reach 1000 subscribers. Now:':'الوصول إلى 1000 مشترك. الحالي:'}</span><input type="number" min="0" id="subs"></label><textarea id="note" rows="3" placeholder="${en?'A one-time achievement this month':'إنجاز الشهر اللي ما يتكرر، اكتبيه هنا'}"></textarea>`;
+$('subs').value=d.subs[month]||'';$('note').value=d.note[month]||'';
+update();
+}
+$('tabs').onclick=e=>{if(e.target.dataset.m){month=+e.target.dataset.m;draw()}};
+$('grid').onchange=e=>{d.hit[e.target.dataset.k]=e.target.checked;update()};
+$('list').oninput=e=>{const t=e.target;if(t.id==='note')d.note[month]=t.value;else if(t.id==='subs')d.subs[month]=t.value;else d.goal[month+t.dataset.g]=t.checked;update()};
+$('lang').onclick=()=>{d.en=!d.en;draw()};
+draw();
+</script>
+</body>
+</html>
